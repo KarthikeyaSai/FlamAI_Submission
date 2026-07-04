@@ -35,7 +35,7 @@ Define a "base curve" in an intermediate frame:
 
 ```
 u = t                      (a straight line along the u-axis)
-v = e^(M·t)·sin(0.3t)      (a growing oscillation around it)
+v = e^(M·t)·sin(0.3t)      
 ```
 
 Then the given (x, y) is just (u, v) rotated by angle θ and translated by
@@ -71,12 +71,10 @@ Minimize the residual
 r_i(θ, M, X) = v_i − e^(M·u_i)·sin(0.3·u_i)
 ```
 
-over all 1500 points, using `scipy.optimize.least_squares` (Trust Region
-Reflective, with the box bounds given in the assignment: 0° < θ < 50°,
-−0.05 < M < 0.05, 0 < X < 100).
+over all 1500 points, using `scipy.optimize.least_squares`
 
 Because the objective is oscillatory (the sin(0.3t) term creates local
-minima), a **multi-start grid** over the allowed ranges (12 × 7 × 12 initial
+minima), a multi-start grid over the allowed ranges (12 × 7 × 12 initial
 guesses) is used and the lowest-cost solution is kept.
 
 ### 4. Validate
